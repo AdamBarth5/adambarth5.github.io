@@ -3,27 +3,34 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070c1e">
+  <meta name="text-scale" content="scale">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self'; media-src 'self'; font-src https://fonts.gstatic.com; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Gridiron Rush: Idle Football for iPhone</title>
   <meta name="description" content="Juke, dash and score in quick arcade football drives, with a team that earns coins while you’re away. Free on iPhone.">
   <meta property="og:title" content="Gridiron Rush: Idle Football">
   <meta property="og:description" content="Quick arcade football drives, and a team that earns while you’re away.">
   <meta property="og:image" content="https://adambarth5.github.io/img/keyart-1440.jpg">
-  <link rel="icon" href="img/icon.png">
-  <link rel="apple-touch-icon" href="img/icon.png">
+  <link rel="icon" href="img/favicon-48.png" sizes="48x48" type="image/png">
+  <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="site.css?v=20261201d">
-  <link rel="stylesheet" href="game.css?v=20261201d">
-  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="tokens.css?v=20261201e">
+  <link rel="stylesheet" href="base.css?v=20261201e">
+  <link rel="stylesheet" href="site.css?v=20261201e">
+  <link rel="stylesheet" href="game.css?v=20261201e">
+  <script src="game.js?v=20261201e" defer></script>
 </head>
 <body>
 <header class="nav nav--over">
   <div class="container">
-    <a class="wordmark" href="./" aria-label="Gridiron Rush home"><img src="img/icon.png" alt="" width="40" height="40"><span><span class="w-gold">Gridiron</span> <span class="w-pink">Rush</span></span></a>
+    <a class="wordmark" href="./" aria-label="Gridiron Rush home"><img src="img/icon-120.jpg" alt="" width="40" height="40"><span><span class="w-gold">Gridiron</span> <span class="w-pink">Rush</span></span></a>
     <nav class="nav-links" aria-label="Site">
       <a href="https://adambarth5.github.io/gridiron-rush-support/">Support</a>
-      <a class="btn btn--small" href="https://apps.apple.com/us/app/gridiron-rush-idle-football/id6833519827">Download</a>
+      <a class="btn btn--small" href="https://apps.apple.com/us/app/gridiron-rush-idle-football/id6833519827">Download<span class="visually-hidden"> on the App Store</span></a>
     </nav>
   </div>
 </header>
@@ -31,8 +38,10 @@
 <main>
   <section class="kv">
     <picture class="kv-art">
-      <source media="(max-width: 40rem)" srcset="img/keyart-3x2.jpg">
-      <img src="img/keyart-2560.jpg" srcset="img/keyart-1440.jpg 1440w, img/keyart-2560.jpg 2560w" sizes="100vw" width="2560" height="1097" fetchpriority="high"
+      <source media="(max-width: 40rem)" type="image/avif" srcset="img/keyart-3x2.avif" width="1080" height="720">
+      <source media="(max-width: 40rem)" srcset="img/keyart-3x2.jpg" width="1080" height="720">
+      <source type="image/avif" srcset="img/keyart-1440.avif 1440w, img/keyart-1920.avif 1920w, img/keyart-2560.avif 2560w" sizes="100vw">
+      <img src="img/keyart-2560.jpg" srcset="img/keyart-1440.jpg 1440w, img/keyart-1920.jpg 1920w, img/keyart-2560.jpg 2560w" sizes="100vw" width="2560" height="1097" fetchpriority="high"
            alt="Gridiron Rush key art: the #22 hero runs the ball with Blitz Bear, Rumble Rhino, Frost Wolf, Turbo Talon and the rest of the mascots">
     </picture>
     <div class="container kv-content">
@@ -59,16 +68,17 @@
       <figure class="phone">
         <div class="iphone">
           <div class="iphone-screen" data-kind="product">
-            <video id="clip" src="img/combo.mp4?v=20261201d" poster="img/combo-poster.jpg?v=20261201d" width="540" height="1174" muted loop playsinline preload="metadata"
+            <video id="clip" src="img/combo.mp4?v=20261201e" poster="img/combo-poster.jpg?v=20261201e" width="540" height="1174" muted loop playsinline preload="metadata" loading="lazy"
                    aria-label="Gameplay: the runner jukes past defenders for a 14x combo and scores a touchdown"></video>
           </div>
         </div>
-        <figcaption><span>Real gameplay, recorded on iPhone.</span><button class="clip-toggle" type="button" id="clip-toggle" hidden>Pause</button></figcaption>
+        <figcaption>Real gameplay, recorded on iPhone.</figcaption>
+        <button class="clip-toggle" type="button" id="clip-toggle" hidden>Pause</button>
       </figure>
     </div>
   </section>
 
-  <section class="roster" aria-labelledby="roster-head">
+  <section class="roster">
     <div class="container roster-head">
       <div>
         <h2 id="roster-head">Pick your mascot</h2>
@@ -79,7 +89,7 @@
         <button class="rail-btn" type="button" data-dir="1" aria-label="Scroll the jerseys right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 5.4 10 4l8 8-8 8-1.4-1.4 6.6-6.6z"/></svg></button>
       </div>
     </div>
-    <ul class="rail" id="rail" tabindex="0" aria-label="Jerseys">
+    <ul class="rail" id="rail" role="list" tabindex="0" aria-label="Jerseys">
       <li class="card j-goldrush ink-dark"><img src="img/mascots/goldrush.webp" alt="" width="415" height="512" loading="lazy"><h3>Gold Rush</h3><p>The original gold and navy.</p></li>
       <li class="card j-blitzbear ink-dark"><img src="img/mascots/blitzbear.webp" alt="" width="415" height="512" loading="lazy"><h3>Blitz Bear</h3><p>Orange and brown muscle. Hits like a truck.</p></li>
       <li class="card j-rumblerhino ink-light"><img src="img/mascots/rumblerhino.webp" alt="" width="415" height="512" loading="lazy"><h3>Rumble Rhino</h3><p>Horn down, nothing in his way.</p></li>
@@ -102,12 +112,12 @@
         <h2>Play, then power up</h2>
         <p class="lead">Every drive pays coins, and your Training Camp keeps earning while you’re away.</p>
       </div>
-      <ul class="fan">
-        <li><figure class="iphone"><div class="iphone-screen iphone-screen--shot" data-kind="product"><img src="img/home.jpg" alt="The home screen with the Sprint, Burst and Sponsor training buttons" width="645" height="1402" loading="lazy"></div></figure>
+      <ul class="fan" role="list">
+        <li><div class="iphone"><div class="iphone-screen iphone-screen--shot" data-kind="product"><picture><source type="image/avif" srcset="img/home.avif"><img src="img/home.jpg" alt="The home screen with the Sprint, Burst and Sponsor training buttons" width="645" height="1402" loading="lazy"></picture></div></div>
           <h3>Train</h3><p>Sprint, Burst and Sponsor make you faster and earn more.</p></li>
-        <li><figure class="iphone"><div class="iphone-screen iphone-screen--shot" data-kind="product"><img src="img/gear.jpg" alt="The gear board, with gear sorted by grade" width="645" height="1402" loading="lazy"></div></figure>
+        <li><div class="iphone"><div class="iphone-screen iphone-screen--shot" data-kind="product"><picture><source type="image/avif" srcset="img/gear.avif"><img src="img/gear.jpg" alt="The gear board, with gear sorted by grade" width="645" height="1402" loading="lazy"></picture></div></div>
           <h3>Merge</h3><p>Combine matching gear into higher grades.</p></li>
-        <li><figure class="iphone"><div class="iphone-screen iphone-screen--shot" data-kind="product"><img src="img/season.jpg" alt="The season map, with a boss game coming up" width="645" height="1402" loading="lazy"></div></figure>
+        <li><div class="iphone"><div class="iphone-screen iphone-screen--shot" data-kind="product"><picture><source type="image/avif" srcset="img/season.avif"><img src="img/season.jpg" alt="The season map, with a boss game coming up" width="645" height="1402" loading="lazy"></picture></div></div>
           <h3>Climb</h3><p>A new team every game, and a boss every 5.</p></li>
       </ul>
     </div>
@@ -116,7 +126,7 @@
   <section class="modes">
     <div class="container">
       <div class="head"><h2>Four ways to play</h2></div>
-      <ul class="tiles">
+      <ul class="tiles" role="list">
         <li class="tile t-gold"><img src="img/mascots/rumblerhino.webp" alt="" width="415" height="512" loading="lazy"><h3>Season</h3><p>A new opponent every game, with twists like mud bowls and Speed Demons.</p></li>
         <li class="tile t-ice"><img src="img/mascots/frostwolf.webp" alt="" width="415" height="512" loading="lazy"><h3>Daily Challenge</h3><p>One stat-locked game a day. Beat your best margin.</p></li>
         <li class="tile t-pink"><img src="img/mascots/turbotalon.webp" alt="" width="415" height="512" loading="lazy"><h3>Endless Gauntlet</h3><p>Draft run skills and see how deep you get before one stop ends the run.</p></li>
@@ -144,18 +154,18 @@
 <footer class="footer">
   <div class="container grid">
     <div class="footer-mark">
-      <a class="wordmark" href="./" aria-label="Gridiron Rush home"><img src="img/icon.png" alt="" width="40" height="40"><span><span class="w-gold">Gridiron</span> <span class="w-pink">Rush</span></span></a>
+      <a class="wordmark" href="./" aria-label="Gridiron Rush home"><img src="img/icon-120.jpg" alt="" width="40" height="40"><span><span class="w-gold">Gridiron</span> <span class="w-pink">Rush</span></span></a>
       <p class="muted">Arcade football on iPhone, by Barthventures.</p>
     </div>
     <div class="footer-col">
       <h2>Play</h2>
-      <ul>
+      <ul role="list">
         <li><a href="https://apps.apple.com/us/app/gridiron-rush-idle-football/id6833519827">App Store</a></li>
       </ul>
     </div>
     <div class="footer-col">
       <h2>Help</h2>
-      <ul>
+      <ul role="list">
         <li><a href="https://adambarth5.github.io/gridiron-rush-support/">Support</a></li>
         <li><a href="https://adambarth5.github.io/gridiron-rush-support/#faq">Short answers</a></li>
         <li><a href="https://adambarth5.github.io/gridiron-rush-support/#odds">Gear odds</a></li>
@@ -163,7 +173,7 @@
     </div>
     <div class="footer-col">
       <h2>Legal</h2>
-      <ul>
+      <ul role="list">
         <li><a href="https://adambarth5.github.io/gridiron-rush-support/privacy.html">Privacy Policy</a></li>
         <li><a href="https://adambarth5.github.io/gridiron-rush-support/terms.html">Terms of Use</a></li>
       </ul>
@@ -172,27 +182,5 @@
   </div>
 </footer>
 
-<script>
-(() => {
-  // Gameplay clip: plays muted while on screen, with a visible pause; stays on its poster under reduced motion.
-  const clip = document.getElementById('clip');
-  const toggle = document.getElementById('clip-toggle');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let paused = still;
-  const label = () => { toggle.textContent = paused ? 'Play' : 'Pause'; toggle.setAttribute('aria-pressed', String(paused)); };
-  toggle.hidden = false; label();
-  toggle.addEventListener('click', () => { paused = !paused; paused ? clip.pause() : clip.play().catch(() => {}); label(); });
-  new IntersectionObserver(([e]) => { if (e.isIntersecting && !paused) clip.play().catch(() => {}); else clip.pause(); }, { threshold: 0.15 }).observe(clip);
-
-  // Jersey rail: arrow buttons for mouse users; touch and keyboard scroll it directly.
-  const rail = document.getElementById('rail');
-  const btns = document.querySelector('.rail-btns');
-  btns.hidden = false;
-  btns.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-dir]'); if (!b) return;
-    rail.scrollBy({ left: Number(b.dataset.dir) * rail.clientWidth * 0.8, behavior: still ? 'auto' : 'smooth' });
-  });
-})();
-</script>
 </body>
 </html>

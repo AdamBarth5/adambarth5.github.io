@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
   --text-xs: 0.8125rem; --text-sm: 0.875rem; --text-md: 1rem; --text-lg: 1.25rem; --text-xl: 1.5625rem; --text-2xl: 1.953rem; --text-3xl: 2.441rem;
   --text-display-s: clamp(2.25rem, 4vw + 0.5rem, 3.75rem); --text-display: clamp(3rem, 5.5vw + 1rem, 6rem);
@@ -17,7 +18,7 @@
   --color-accent-2: oklch(68% 0.21 8); --color-accent-2-ink: oklch(16% 0.04 270);
   --color-field: oklch(42% 0.11 150); --color-field-2: oklch(36% 0.1 150); --color-field-ink: oklch(97% 0.015 150);
   --color-ice: oklch(84% 0.13 205); --color-ice-ink: oklch(16% 0.04 270);
-  --color-night: oklch(11% 0.03 270); --color-stripe: oklch(96% 0.012 270 / 0.14); --color-scrim: oklch(11% 0.03 270 / 0.92); --color-scrim-0: oklch(11% 0.03 270 / 0);
+  --color-night: oklch(11% 0.03 270); --color-stripe: oklch(96% 0.012 270 / 0.14); --color-stripe-soft: oklch(96% 0.012 270 / 0.06); --color-scrim: oklch(11% 0.03 270 / 0.92); --color-scrim-0: oklch(11% 0.03 270 / 0);
   /* jersey colors, from the game's Locker (Cosmetics.swift) */
   --jersey-goldrush: oklch(88% 0.17 92); --jersey-neonpink: oklch(66% 0.22 8); --jersey-mintmachine: oklch(91% 0.13 158); --jersey-midnight: oklch(30% 0.08 265);
   --jersey-blitzbear: oklch(70% 0.18 52); --jersey-rumblerhino: oklch(50% 0.18 27); --jersey-turbotalon: oklch(54% 0.22 292); --jersey-frostwolf: oklch(72% 0.13 240);

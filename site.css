@@ -5,12 +5,11 @@
 /* Hallmark · dropped the instant redirect to the support site · the owner turned the root into the game page; support is one link away in the nav and footer */
 /* Hallmark · waive 44c · the two game screens run to y 875 of the 900px fold, the check reads the text column's foot at y 691 · the hero is the screens beside the head */
 /* Hallmark · waive 79 · the two game screens fill the hero down to y 875 · the space under the text column sits beside the screens, not under the hero */
+/* Hallmark · waive 23 · full-palette posture declared, the gold is the hero head and the App Store button only · the game's own logo and buttons are gold */
 /* Hallmark · dismissed 23 · the hero head is gold because the game's own logo and buttons are gold, set once at the top of the page */
 /* Hallmark · answered F4 · the dark App Store button sits on the gold close band, where a gold button would vanish; it is the same action as the hero's */
 /* Hallmark · swapped the drawn before and after for four modes as rows · the game has no before and after to show, its modes are the real choice */
 /* Hallmark · finish-review: subagent · 8 findings · 8 resolved (hero review folded in) · gap: pink and turf carried by the art more than the page */
-@import url("./tokens.css?v=20261201d");
-@import url("./base.css?v=20261201d");
 
 /* ---------- page ---------- */
 body { line-height: 1.6; }
@@ -46,8 +45,8 @@ strong, b { font-weight: 800; }
 /* ---------- controls ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs);
-  min-height: 48px; padding: var(--space-sm) var(--space-lg); white-space: nowrap;
-  font-family: var(--font-body); font-weight: 800; font-size: var(--text-md); line-height: 1; text-decoration: none;
+  min-height: 48px; padding: var(--space-sm) var(--space-lg); text-align: center;
+  font-family: var(--font-body); font-weight: 800; font-size: var(--text-md); line-height: 1.2; text-decoration: none;
   color: var(--color-accent-ink); background: var(--color-accent);
   border: var(--rule-bar) solid var(--color-accent); border-radius: var(--radius-control);
   box-shadow: var(--shadow-press); cursor: pointer;
@@ -156,7 +155,7 @@ strong, b { font-weight: 800; }
 .faq-group details:first-of-type { border-top: var(--rule-hair) solid var(--color-rule); }
 .faq-group summary { display: flex; justify-content: space-between; align-items: center; gap: var(--space-md); min-height: 56px; padding-block: var(--space-sm); cursor: pointer; list-style: none; font-weight: 800; font-size: var(--text-lg); border-radius: var(--space-2xs); }
 .faq-group summary::-webkit-details-marker { display: none; }
-.faq-group summary::after { content: "+"; flex-shrink: 0; font-family: var(--font-display); font-size: 1.75rem; line-height: 1; color: var(--color-accent); transition: transform var(--dur-short) var(--ease-out); }
+.faq-group summary::after { content: "+"; content: "+" / ""; flex-shrink: 0; font-family: var(--font-display); font-size: 1.75rem; line-height: 1; color: var(--color-accent); transition: transform var(--dur-short) var(--ease-out); }
 .faq-group details[open] summary::after { transform: rotate(45deg); }
 .faq-group summary:hover { color: var(--color-accent); }
 .faq-group summary:active { color: var(--color-accent-deep); }
@@ -165,7 +164,7 @@ strong, b { font-weight: 800; }
 
 /* ---------- support: gear odds table ---------- */
 .odds-band { background: var(--color-paper-2); color: var(--color-ink); }
-.tablewrap { overflow-x: auto; }
+.tablewrap { position: relative; overflow-x: auto; border-radius: var(--space-2xs); }
 .odds { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .odds th, .odds td { text-align: left; padding: var(--space-md) var(--space-sm); border-bottom: var(--rule-hair) solid var(--color-rule); vertical-align: middle; }
 .odds thead th { font-size: var(--text-sm); font-weight: 800; color: var(--color-muted); white-space: nowrap; }
@@ -216,8 +215,6 @@ strong, b { font-weight: 800; }
   .faq-head, .faq-groups, .toc, .doc-body, .contact-grid > div, .footer-mark { grid-column: 1 / -1; }
   .hero-shots { width: min(100%, 520px); }
   .faq-head, .toc { position: static; }
-  .toc { order: 2; }
-  .doc-body { order: 1; }
   .footer-col { grid-column: span 4; }
 }
 @media (max-width: 40rem) {
@@ -237,3 +234,4 @@ strong, b { font-weight: 800; }
   .odds td { font-size: var(--text-lg); }
 }
 @media (max-width: 24rem) { .wordmark img { display: none; } .footer-col { grid-column: span 6; } }
+@media (max-height: 44em) { .toc { position: static; } }

@@ -33,15 +33,15 @@
 .moves div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--space-md); align-items: baseline; padding: var(--space-md) var(--space-lg); background: var(--color-night); border-radius: var(--radius-control); }
 .moves dt { font-family: var(--font-display); font-size: var(--text-xl); text-transform: uppercase; color: var(--color-accent); line-height: 1.05; }
 .moves dd { margin: 0; }
-.phone { grid-column: 8 / span 4; justify-self: center; width: min(100%, 320px); margin: 0; }
+.phone { grid-column: 8 / span 4; justify-self: center; width: min(100%, 320px); margin: 0; display: grid; justify-items: center; gap: var(--space-md); }
 /* an iPhone body: titanium edge, black bezel, the Dynamic Island, side buttons; the screen is a real recording */
-.iphone { position: relative; margin: 0; padding: var(--space-sm); border-radius: 58px; background: var(--color-glass); box-shadow: inset 0 0 0 3px var(--color-titanium), inset 0 0 0 5px var(--color-glass), 0 40px 70px -24px var(--color-shadow); }
-.iphone::before { content: ""; position: absolute; left: -3px; top: 17%; width: 4px; height: 5%; border-radius: 2px 0 0 2px; background: var(--color-titanium); box-shadow: 0 calc(320px * 0.17) 0 var(--color-titanium), 0 calc(320px * 0.3) 0 var(--color-titanium); }
+.iphone { container-type: inline-size; width: 100%; position: relative; margin: 0; padding: var(--space-sm); border-radius: 58px; background: var(--color-glass); box-shadow: inset 0 0 0 3px var(--color-titanium), inset 0 0 0 5px var(--color-glass), 0 40px 70px -24px var(--color-shadow); }
+.iphone::before { content: ""; position: absolute; left: -3px; top: 17%; width: 4px; height: 5%; border-radius: 2px 0 0 2px; background: var(--color-titanium); box-shadow: 0 17cqi 0 var(--color-titanium), 0 30cqi 0 var(--color-titanium); }
 .iphone::after { content: ""; position: absolute; right: -3px; top: 25%; width: 4px; height: 10%; border-radius: 0 2px 2px 0; background: var(--color-titanium); }
 .iphone-screen { position: relative; border-radius: 47px; overflow: hidden; aspect-ratio: 540 / 1174; background: var(--color-glass); }
 .iphone-screen video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .iphone-screen::after { content: ""; position: absolute; top: 1.4%; left: 50%; width: 31%; height: 4.1%; transform: translateX(-50%); border-radius: var(--radius-pill); background: var(--color-glass); }
-.phone figcaption { margin-top: var(--space-lg); display: flex; justify-content: center; align-items: center; gap: var(--space-md); flex-wrap: wrap; font-size: var(--text-sm); text-align: center; }
+.phone figcaption { margin-top: var(--space-xs); font-size: var(--text-sm); text-align: center; }
 .clip-toggle { min-height: 44px; padding: var(--space-xs) var(--space-lg); border-radius: var(--radius-pill); border: var(--rule-bar) solid var(--color-field-ink); background: transparent; color: var(--color-field-ink); font-weight: 800; font-size: var(--text-sm); cursor: pointer; transition: transform var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out); }
 .clip-toggle:hover { background: var(--color-field); }
 .clip-toggle:active { transform: translateY(1px); }
@@ -58,8 +58,10 @@
 .rail-btn:hover { background: var(--color-paper-3); }
 .rail-btn:active { transform: scale(0.94); }
 .rail-btn:focus-visible { outline: 3px solid var(--color-focus); outline-offset: 2px; }
+.rail-btn[aria-disabled="true"] { opacity: 0.45; cursor: default; }
+.rail-btn[aria-disabled="true"]:active { transform: none; }
 .rail { display: grid; grid-auto-flow: column; grid-auto-columns: 248px; gap: var(--space-lg); overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--gutter);
-  padding: var(--space-3xl) var(--gutter) var(--space-lg); margin: 0; list-style: none; scrollbar-width: thin; scrollbar-color: var(--color-rule-strong) var(--color-paper); }
+  padding: var(--space-3xl) var(--gutter) var(--space-lg); margin: 0; list-style: none; scrollbar-width: thin; scrollbar-color: var(--color-rule-strong) var(--color-paper); overscroll-behavior-x: contain; touch-action: manipulation; }
 .rail:focus-visible { outline: 3px solid var(--color-focus); outline-offset: -3px; }
 .card { scroll-snap-align: start; position: relative; display: grid; grid-template-rows: auto auto 1fr; align-content: start; padding: 0 var(--space-lg) var(--space-lg); border-radius: var(--radius-card); background: var(--jersey); color: var(--card-ink);
   background-image: repeating-linear-gradient(135deg, var(--color-scrim-0) 0 22px, var(--color-stripe) 22px 26px); }
@@ -68,7 +70,7 @@
 .card h3 { margin-top: var(--space-md); font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: var(--text-2xl); line-height: 1.04; }
 .card p { font-size: var(--text-sm); line-height: 1.5; margin-top: var(--space-2xs); min-height: 3em; }
 .ink-dark { --card-ink: var(--color-accent-ink); }
-.ink-light { --card-ink: var(--color-ink); }
+.ink-light { --card-ink: var(--color-ink); --color-stripe: var(--color-stripe-soft); }
 .j-goldrush { --jersey: var(--jersey-goldrush); } .j-neonpink { --jersey: var(--jersey-neonpink); } .j-mintmachine { --jersey: var(--jersey-mintmachine); }
 .j-midnight { --jersey: var(--jersey-midnight); } .j-blitzbear { --jersey: var(--jersey-blitzbear); } .j-rumblerhino { --jersey: var(--jersey-rumblerhino); }
 .j-turbotalon { --jersey: var(--jersey-turbotalon); } .j-frostwolf { --jersey: var(--jersey-frostwolf); } .j-neonbison { --jersey: var(--jersey-neonbison); }
@@ -90,6 +92,7 @@
 .iphone-screen--shot { aspect-ratio: 645 / 1402; }
 .iphone-screen--shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .iphone-screen--shot::after { display: none; }
+.iphone-screen--shot picture { display: contents; }
 .fan h3 { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: var(--text-3xl); color: var(--color-night); margin-top: var(--space-lg); }
 .fan p { max-width: 30ch; color: var(--color-night); }
 
@@ -132,8 +135,8 @@
   .nav--over { position: relative; background: var(--color-paper); border-bottom: var(--rule-hair) solid var(--color-rule); }
   .rail { grid-auto-columns: 220px; }
   .card img { height: 240px; margin-top: -56px; }
-  .tile { padding-right: 40%; min-height: 240px; padding: var(--space-lg); padding-right: 38%; }
-  .btn--big { min-height: 52px; padding-inline: var(--space-lg); font-size: var(--text-md); }
+  .tile { min-height: 240px; padding: var(--space-lg); padding-right: 38%; }
+  .btn--big { padding-inline: var(--space-lg); font-size: var(--text-md); }
   .moves div { grid-template-columns: minmax(0, 1fr); gap: var(--space-2xs); }
 }
 @media (prefers-reduced-motion: reduce) {
