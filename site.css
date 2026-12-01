@@ -5,6 +5,8 @@
 /* Hallmark · dropped the instant redirect to the support site · the owner turned the root into the game page; support is one link away in the nav and footer */
 /* Hallmark · waive 44c · the two game screens run to y 875 of the 900px fold, the check reads the text column's foot at y 691 · the hero is the screens beside the head */
 /* Hallmark · waive 79 · the two game screens fill the hero down to y 875 · the space under the text column sits beside the screens, not under the hero */
+/* Hallmark · dismissed 23 · the hero head is gold because the game's own logo and buttons are gold, set once at the top of the page */
+/* Hallmark · answered F4 · the dark App Store button sits on the gold close band, where a gold button would vanish; it is the same action as the hero's */
 /* Hallmark · swapped the drawn before and after for four modes as rows · the game has no before and after to show, its modes are the real choice */
 /* Hallmark · finish-review: subagent · 8 findings · 8 resolved (hero review folded in) · gap: pink and turf carried by the art more than the page */
 @import url("./tokens.css");

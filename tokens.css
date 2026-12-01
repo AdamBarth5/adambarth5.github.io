@@ -16,6 +16,13 @@
   --color-accent: oklch(88% 0.17 92); --color-accent-ink: oklch(16% 0.04 270); --color-accent-deep: oklch(62% 0.13 80);
   --color-accent-2: oklch(68% 0.21 8); --color-accent-2-ink: oklch(16% 0.04 270);
   --color-field: oklch(42% 0.11 150); --color-field-2: oklch(36% 0.1 150); --color-field-ink: oklch(97% 0.015 150);
+  --color-ice: oklch(84% 0.13 205); --color-ice-ink: oklch(16% 0.04 270);
+  --color-night: oklch(11% 0.03 270); --color-stripe: oklch(96% 0.012 270 / 0.14); --color-scrim: oklch(11% 0.03 270 / 0.92); --color-scrim-0: oklch(11% 0.03 270 / 0);
+  /* jersey colors, from the game's Locker (Cosmetics.swift) */
+  --jersey-goldrush: oklch(88% 0.17 92); --jersey-neonpink: oklch(66% 0.22 8); --jersey-mintmachine: oklch(91% 0.13 158); --jersey-midnight: oklch(30% 0.08 265);
+  --jersey-blitzbear: oklch(70% 0.18 52); --jersey-rumblerhino: oklch(50% 0.18 27); --jersey-turbotalon: oklch(54% 0.22 292); --jersey-frostwolf: oklch(72% 0.13 240);
+  --jersey-neonbison: oklch(50% 0.2 300); --jersey-magmacrab: oklch(64% 0.19 42); --jersey-citruscharge: oklch(76% 0.17 68); --jersey-thunderram: oklch(42% 0.15 18);
+  --jersey-rallyrooster: oklch(50% 0.19 28);
   --color-focus: oklch(88% 0.17 92);
   --color-grade-c: oklch(71% 0.02 250); --color-grade-b: oklch(80% 0.18 150); --color-grade-a: oklch(75% 0.13 230);
   --color-grade-s: oklch(73% 0.16 305); --color-grade-ss: oklch(72% 0.16 10); --color-grade-ink: oklch(18% 0.04 270);

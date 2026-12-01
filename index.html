@@ -7,17 +7,18 @@
   <meta name="description" content="Juke, dash and score in quick arcade football drives, with a team that earns coins while you’re away. Free on iPhone.">
   <meta property="og:title" content="Gridiron Rush: Idle Football">
   <meta property="og:description" content="Quick arcade football drives, and a team that earns while you’re away.">
-  <meta property="og:image" content="https://adambarth5.github.io/img/hero.jpg">
+  <meta property="og:image" content="https://adambarth5.github.io/img/keyart-1440.jpg">
   <link rel="icon" href="img/icon.png">
   <link rel="apple-touch-icon" href="img/icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="site.css">
+  <link rel="stylesheet" href="game.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
-<header class="nav">
+<header class="nav nav--over">
   <div class="container">
     <a class="wordmark" href="./" aria-label="Gridiron Rush home"><img src="img/icon.png" alt="" width="40" height="40"><span><span class="w-gold">Gridiron</span> <span class="w-pink">Rush</span></span></a>
     <nav class="nav-links" aria-label="Site">
@@ -28,107 +29,113 @@
 </header>
 
 <main>
-  <section class="hero">
-    <div class="container grid">
-      <div class="hero-text">
-        <h1>Juke, dash and score</h1>
-        <p class="lead">Quick arcade football drives, and a team that earns while you’re away.</p>
-        <div class="actions">
-          <a class="btn" href="https://apps.apple.com/us/app/gridiron-rush-idle-football/id6833519827">Download on the App Store</a>
-        </div>
-        <p class="muted">Free on iPhone, no account needed.</p>
-      </div>
-      <div class="hero-shots">
-        <figure class="shot" data-kind="product"><img src="img/gameplay.jpg" alt="Gameplay: the runner dashes past defenders on a muddy field and busts one" width="645" height="1402" fetchpriority="high"></figure>
-        <figure class="shot" data-kind="product"><img src="img/touchdown.jpg" alt="Touchdown: the Blitz Bear mascot dances in the end zone" width="645" height="1402"></figure>
+  <section class="kv">
+    <picture class="kv-art">
+      <source media="(max-width: 40rem)" srcset="img/keyart-3x2.jpg">
+      <img src="img/keyart-2560.jpg" srcset="img/keyart-1440.jpg 1440w, img/keyart-2560.jpg 2560w" sizes="100vw" width="2560" height="1097" fetchpriority="high"
+           alt="Gridiron Rush key art: the #22 hero runs the ball with Blitz Bear, Rumble Rhino, Frost Wolf, Turbo Talon and the rest of the mascots">
+    </picture>
+    <div class="container kv-content">
+      <h1>Juke, dash and score</h1>
+      <p class="lead">Quick arcade football drives, and a team that earns while you’re away.</p>
+      <div class="actions">
+        <a class="btn btn--big" href="https://apps.apple.com/us/app/gridiron-rush-idle-football/id6833519827">Download on the App Store</a>
+        <a class="btn btn--big btn--ghost" href="#play">Watch it play</a>
       </div>
     </div>
   </section>
 
-  <section class="section showcase">
-    <div class="container">
-      <div class="head">
-        <h2>Six mascots, one end zone</h2>
-        <p class="lead">Wear Blitz Bear, Turbo Talon, Rumble Rhino, Frost Wolf, Neon Bison or Magma Crab, and they dance when you score.</p>
+  <section class="play" id="play">
+    <div class="container grid">
+      <div class="play-text">
+        <h2>Chain jukes into a touchdown</h2>
+        <p class="lead">Dodge defenders to build a combo and carry it all the way to the end zone.</p>
+        <dl class="moves">
+          <div><dt>Move</dt><dd>Steer with one thumb on the joystick.</dd></div>
+          <div><dt>Dash</dt><dd>Burst through a gap, or bust right through a defender.</dd></div>
+          <div><dt>Score</dt><dd>Every touchdown gets an end zone dance.</dd></div>
+        </dl>
       </div>
-      <figure class="art">
-        <img src="img/hero.jpg" alt="The Gridiron Rush mascots lined up: Frost Wolf, Turbo Talon, Blitz Bear, the #22 hero, Rumble Rhino, Neon Bison and Magma Crab" width="1920" height="823" loading="lazy">
+      <figure class="phone">
+        <div class="phone-screen" data-kind="product">
+          <video id="clip" src="img/combo.mp4" poster="img/combo-poster.jpg" width="540" height="960" muted loop playsinline preload="metadata"
+                 aria-label="Gameplay: the runner jukes past defenders for a 14x combo and scores a touchdown"></video>
+        </div>
+        <button class="clip-toggle" type="button" id="clip-toggle" hidden>Pause</button>
+        <figcaption>Real gameplay, recorded on iPhone.</figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="section moments" aria-labelledby="moments-head">
-    <div class="container grid">
-      <div class="moments-side">
-        <div class="head">
-          <h2 id="moments-head">Play, then power up</h2>
-          <p class="lead">Five moments from one game, straight from the iPhone.</p>
-        </div>
-        <div class="tabs" role="tablist" aria-label="Moments">
-          <button class="tab" type="button" role="tab" id="t-train" aria-controls="p-train" aria-selected="true">Train</button>
-          <button class="tab" type="button" role="tab" id="t-merge" aria-controls="p-merge" aria-selected="false" tabindex="-1">Merge</button>
-          <button class="tab" type="button" role="tab" id="t-climb" aria-controls="p-climb" aria-selected="false" tabindex="-1">Climb</button>
-          <button class="tab" type="button" role="tab" id="t-juke" aria-controls="p-juke" aria-selected="false" tabindex="-1">Juke</button>
-          <button class="tab" type="button" role="tab" id="t-score" aria-controls="p-score" aria-selected="false" tabindex="-1">Score</button>
-        </div>
+  <section class="roster" aria-labelledby="roster-head">
+    <div class="container roster-head">
+      <div>
+        <h2 id="roster-head">Pick your mascot</h2>
+        <p class="lead">13 jerseys in the Locker, from Gold Rush to Rally Rooster.</p>
       </div>
-      <div class="panels">
-        <div class="panel" role="tabpanel" id="p-train" aria-labelledby="t-train">
-          <figure class="shot" data-kind="product"><img src="img/home.jpg" alt="The home screen with the Sprint, Burst and Sponsor training buttons" width="645" height="1402" loading="lazy"></figure>
-          <h3>Train between games</h3>
-          <p>Sprint, Burst and Sponsor make you faster, let you dash more often and earn more.</p>
-        </div>
-        <div class="panel" role="tabpanel" id="p-merge" aria-labelledby="t-merge">
-          <figure class="shot" data-kind="product"><img src="img/gear.jpg" alt="The gear board, with gear sorted by grade" width="645" height="1402" loading="lazy"></figure>
-          <h3>Merge your gear</h3>
-          <p>Combine matching pieces into higher grades for speed, dash and coin bonuses.</p>
-        </div>
-        <div class="panel" role="tabpanel" id="p-climb" aria-labelledby="t-climb">
-          <figure class="shot" data-kind="product"><img src="img/season.jpg" alt="The season map, with a boss game coming up" width="645" height="1402" loading="lazy"></figure>
-          <h3>Climb the season</h3>
-          <p>A new team every game, and a boss with its own captain every 5.</p>
-        </div>
-        <div class="panel" role="tabpanel" id="p-juke" aria-labelledby="t-juke">
-          <figure class="shot" data-kind="product"><img src="img/gameplay.jpg" alt="A defender gets busted as the runner dashes through" width="645" height="1402" loading="lazy"></figure>
-          <h3>Juke and dash</h3>
-          <p>Steer with one thumb, then dash through the gap or bust right through a defender.</p>
-        </div>
-        <div class="panel" role="tabpanel" id="p-score" aria-labelledby="t-score">
-          <figure class="shot" data-kind="product"><img src="img/touchdown.jpg" alt="The touchdown screen with a mascot dance" width="645" height="1402" loading="lazy"></figure>
-          <h3>Hit the end zone</h3>
-          <p>Every touchdown gets a dance from the mascot you’re wearing.</p>
-        </div>
+      <div class="rail-btns" hidden>
+        <button class="rail-btn" type="button" data-dir="-1" aria-label="Scroll the jerseys left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.4 5.4 14 4l-8 8 8 8 1.4-1.4L8.8 12z"/></svg></button>
+        <button class="rail-btn" type="button" data-dir="1" aria-label="Scroll the jerseys right"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.6 5.4 10 4l8 8-8 8-1.4-1.4 6.6-6.6z"/></svg></button>
       </div>
     </div>
+    <ul class="rail" id="rail" tabindex="0" aria-label="Jerseys">
+      <li class="card j-goldrush ink-dark"><img src="img/mascots/goldrush.webp" alt="" width="415" height="512" loading="lazy"><h3>Gold Rush</h3><p>The original gold and navy.</p></li>
+      <li class="card j-blitzbear ink-dark"><img src="img/mascots/blitzbear.webp" alt="" width="415" height="512" loading="lazy"><h3>Blitz Bear</h3><p>Orange and brown muscle. Hits like a truck.</p></li>
+      <li class="card j-rumblerhino ink-light"><img src="img/mascots/rumblerhino.webp" alt="" width="415" height="512" loading="lazy"><h3>Rumble Rhino</h3><p>Horn down, nothing in his way.</p></li>
+      <li class="card j-frostwolf ink-dark"><img src="img/mascots/frostwolf.webp" alt="" width="415" height="512" loading="lazy"><h3>Frost Wolf</h3><p>Ice-blue pads and a bite to match.</p></li>
+      <li class="card j-turbotalon ink-light"><img src="img/mascots/turbotalon.webp" alt="" width="415" height="512" loading="lazy"><h3>Turbo Talon</h3><p>Purple wings, lime lightning. Pure speed.</p></li>
+      <li class="card j-neonbison ink-light"><img src="img/mascots/neonbison.webp" alt="" width="415" height="512" loading="lazy"><h3>Neon Bison</h3><p>Big horns under the stadium lights.</p></li>
+      <li class="card j-magmacrab ink-dark"><img src="img/mascots/magmacrab.webp" alt="" width="415" height="512" loading="lazy"><h3>Magma Crab</h3><p>A molten shell and a sure grip.</p></li>
+      <li class="card j-thunderram ink-light"><img src="img/mascots/thunderram.webp" alt="" width="415" height="512" loading="lazy"><h3>Thunder Ram</h3><p>Horns down, head first.</p></li>
+      <li class="card j-rallyrooster ink-light"><img src="img/mascots/rallyrooster.webp" alt="" width="415" height="512" loading="lazy"><h3>Rally Rooster</h3><p>Wakes up the whole stadium.</p></li>
+      <li class="card j-citruscharge ink-dark"><img src="img/mascots/citruscharge.webp" alt="" width="415" height="512" loading="lazy"><h3>Citrus Charge</h3><p>Fresh-squeezed speed.</p></li>
+      <li class="card j-neonpink ink-dark"><img src="img/mascots/neonpink.webp" alt="" width="415" height="512" loading="lazy"><h3>Neon Pink</h3><p>Loud, proud, impossible to miss.</p></li>
+      <li class="card j-mintmachine ink-dark"><img src="img/mascots/mintmachine.webp" alt="" width="415" height="512" loading="lazy"><h3>Mint Machine</h3><p>Cool under pressure.</p></li>
+      <li class="card j-midnight ink-light"><img src="img/mascots/midnight.webp" alt="" width="415" height="512" loading="lazy"><h3>Midnight</h3><p>Star-studded night ops.</p></li>
+    </ul>
   </section>
 
-  <section class="section--l rows-wrap">
-    <div class="container grid">
-      <div class="rows-head">
-        <h2>Four ways to play</h2>
+  <section class="power">
+    <div class="container">
+      <div class="head">
+        <h2>Play, then power up</h2>
+        <p class="lead">Every drive pays coins, and your Training Camp keeps earning while you’re away.</p>
       </div>
-      <ul class="rows">
-        <li><h3>Season campaign</h3><p>A new opponent every game, with twists like mud bowls and Speed Demons.</p></li>
-        <li><h3>Daily Challenge</h3><p>One stat-locked game a day. Beat your best margin.</p></li>
-        <li><h3>Endless Gauntlet</h3><p>Draft run skills and see how deep you get before one stop ends the run.</p></li>
-        <li><h3>Hall of Fame</h3><p>Start over with permanent bonuses, then replay beaten games at 2× speed.</p></li>
+      <ul class="fan">
+        <li><figure class="shot" data-kind="product"><img src="img/home.jpg" alt="The home screen with the Sprint, Burst and Sponsor training buttons" width="645" height="1402" loading="lazy"></figure>
+          <h3>Train</h3><p>Sprint, Burst and Sponsor make you faster and earn more.</p></li>
+        <li><figure class="shot" data-kind="product"><img src="img/gear.jpg" alt="The gear board, with gear sorted by grade" width="645" height="1402" loading="lazy"></figure>
+          <h3>Merge</h3><p>Combine matching gear into higher grades.</p></li>
+        <li><figure class="shot" data-kind="product"><img src="img/season.jpg" alt="The season map, with a boss game coming up" width="645" height="1402" loading="lazy"></figure>
+          <h3>Climb</h3><p>A new team every game, and a boss every 5.</p></li>
       </ul>
     </div>
   </section>
 
-  <section class="section field">
+  <section class="modes">
+    <div class="container">
+      <div class="head"><h2>Four ways to play</h2></div>
+      <ul class="tiles">
+        <li class="tile t-gold"><img src="img/mascots/rumblerhino.webp" alt="" width="415" height="512" loading="lazy"><h3>Season</h3><p>A new opponent every game, with twists like mud bowls and Speed Demons.</p></li>
+        <li class="tile t-ice"><img src="img/mascots/frostwolf.webp" alt="" width="415" height="512" loading="lazy"><h3>Daily Challenge</h3><p>One stat-locked game a day. Beat your best margin.</p></li>
+        <li class="tile t-pink"><img src="img/mascots/turbotalon.webp" alt="" width="415" height="512" loading="lazy"><h3>Endless Gauntlet</h3><p>Draft run skills and see how deep you get before one stop ends the run.</p></li>
+        <li class="tile t-turf"><img src="img/mascots/goldrush.webp" alt="" width="415" height="512" loading="lazy"><h3>Hall of Fame</h3><p>Start over with permanent bonuses, then replay beaten games at 2× speed.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="close">
     <div class="container grid">
-      <div class="field-text">
+      <div class="close-text">
         <h2>Free on iPhone</h2>
-        <dl class="facts">
-          <dt>Needs</dt><dd>iOS 17 or later</dd>
-          <dt>Price</dt><dd>Free, with optional in-app purchases</dd>
-          <dt>Account</dt><dd>None needed</dd>
-          <dt>Rated</dt><dd>9+</dd>
-        </dl>
-        <a class="btn" href="https://apps.apple.com/us/app/gridiron-rush-idle-football/id6833519827">Download on the App Store</a>
+        <p>iOS 17 or later. Optional in-app purchases. No account needed. Rated 9+.</p>
+        <a class="btn btn--big btn--dark" href="https://apps.apple.com/us/app/gridiron-rush-idle-football/id6833519827">Download on the App Store</a>
       </div>
-      <figure class="shot" data-kind="product"><img src="img/locker.jpg" alt="The Locker with mascot jerseys to equip" width="645" height="1402" loading="lazy"></figure>
+      <div class="squad" aria-hidden="true">
+        <img src="img/mascots/blitzbear.webp" alt="" width="415" height="512" loading="lazy">
+        <img src="img/mascots/goldrush.webp" alt="" width="415" height="512" loading="lazy">
+        <img src="img/mascots/rumblerhino.webp" alt="" width="415" height="512" loading="lazy">
+      </div>
     </div>
   </section>
 </main>
@@ -166,28 +173,24 @@
 
 <script>
 (() => {
-  const tabs = [...document.querySelectorAll('[role="tab"]')];
-  const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')));
-  const show = (i, focus) => {
-    tabs.forEach((t, j) => {
-      const on = i === j;
-      t.setAttribute('aria-selected', String(on));
-      t.tabIndex = on ? 0 : -1;
-      panels[j].hidden = !on;
-    });
-    if (focus) tabs[i].focus();
-  };
-  tabs.forEach((t, i) => {
-    t.addEventListener('click', () => show(i, false));
-    t.addEventListener('keydown', (e) => {
-      const n = tabs.length;
-      if (e.key === 'ArrowRight') { e.preventDefault(); show((i + 1) % n, true); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); show((i - 1 + n) % n, true); }
-      if (e.key === 'Home') { e.preventDefault(); show(0, true); }
-      if (e.key === 'End') { e.preventDefault(); show(n - 1, true); }
-    });
+  // Gameplay clip: plays muted while on screen, with a visible pause; stays on its poster under reduced motion.
+  const clip = document.getElementById('clip');
+  const toggle = document.getElementById('clip-toggle');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let paused = still;
+  const label = () => { toggle.textContent = paused ? 'Play' : 'Pause'; toggle.setAttribute('aria-pressed', String(paused)); };
+  toggle.hidden = false; label();
+  toggle.addEventListener('click', () => { paused = !paused; paused ? clip.pause() : clip.play().catch(() => {}); label(); });
+  new IntersectionObserver(([e]) => { if (e.isIntersecting && !paused) clip.play().catch(() => {}); else clip.pause(); }, { threshold: 0.15 }).observe(clip);
+
+  // Jersey rail: arrow buttons for mouse users; touch and keyboard scroll it directly.
+  const rail = document.getElementById('rail');
+  const btns = document.querySelector('.rail-btns');
+  btns.hidden = false;
+  btns.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-dir]'); if (!b) return;
+    rail.scrollBy({ left: Number(b.dataset.dir) * rail.clientWidth * 0.8, behavior: still ? 'auto' : 'smooth' });
   });
-  show(0, false);
 })();
 </script>
 </body>
