@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#070c1e">
   <meta name="text-scale" content="scale">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self'; media-src 'self'; font-src https://fonts.gstatic.com; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
   <title>Gridiron Rush: Idle Football for iPhone</title>
   <meta name="description" content="Juke, dash and score in quick arcade football drives, with a team that earns coins while you’re away. Free on iPhone.">
   <meta property="og:title" content="Gridiron Rush: Idle Football">
@@ -15,14 +15,13 @@
   <meta property="og:image" content="https://adambarth5.github.io/img/keyart-1440.jpg">
   <link rel="icon" href="img/favicon-48.png" sizes="48x48" type="image/png">
   <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Figtree:wght@400;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="tokens.css?v=20261201e">
-  <link rel="stylesheet" href="base.css?v=20261201e">
-  <link rel="stylesheet" href="site.css?v=20261201e">
-  <link rel="stylesheet" href="game.css?v=20261201e">
-  <script src="game.js?v=20261201e" defer></script>
+  <link rel="preload" href="fonts/anton-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/figtree-latin.woff2?v=1" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="tokens.css?v=20261201f">
+  <link rel="stylesheet" href="base.css?v=20261201f">
+  <link rel="stylesheet" href="site.css?v=20261201f">
+  <link rel="stylesheet" href="game.css?v=20261201f">
+  <script src="game.js?v=20261201f" defer></script>
 </head>
 <body>
 <header class="nav nav--over">
@@ -68,7 +67,7 @@
       <figure class="phone">
         <div class="iphone">
           <div class="iphone-screen" data-kind="product">
-            <video id="clip" src="img/combo.mp4?v=20261201e" poster="img/combo-poster.jpg?v=20261201e" width="540" height="1174" muted loop playsinline preload="metadata" loading="lazy"
+            <video id="clip" src="img/combo.mp4?v=20261201f" poster="img/combo-poster.jpg?v=20261201f" width="540" height="1174" muted loop playsinline preload="metadata" loading="lazy"
                    aria-label="Gameplay: the runner jukes past defenders for a 14x combo and scores a touchdown"></video>
           </div>
         </div>
